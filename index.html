@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiInventario - Inventario de equipos informáticos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>MiInventario</h1>
+    <p>Inventario de equipos informáticos</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- Resumen: cuatro tarjetas que se actualizan solas -->
+    <section class="resumen">
+      <div class="tarjeta tarjeta-azul">
+        <span class="tarjeta-numero" id="resumen-registrados">0</span>
+        <span class="tarjeta-titulo">Referencias registradas</span>
+      </div>
+      <div class="tarjeta tarjeta-azul">
+        <span class="tarjeta-numero" id="resumen-unidades">0</span>
+        <span class="tarjeta-titulo">Unidades totales</span>
+      </div>
+      <div class="tarjeta tarjeta-naranja">
+        <span class="tarjeta-numero" id="resumen-stock">0</span>
+        <span class="tarjeta-titulo">Con stock bajo</span>
+      </div>
+      <div class="tarjeta tarjeta-roja">
+        <span class="tarjeta-numero" id="resumen-averiados">0</span>
+        <span class="tarjeta-titulo">Averiados</span>
+      </div>
+    </section>
+
+    <!-- Formulario de alta y edición -->
+    <section class="seccion">
+      <h2 id="titulo-formulario">Añadir equipo</h2>
+      <form id="formulario-equipo" novalidate>
+        <input type="hidden" id="equipo-id">
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="campo-nombre">Nombre</label>
+            <input type="text" id="campo-nombre" placeholder="Ej: Teclado Logitech">
+          </div>
+          <div class="campo">
+            <label for="campo-categoria">Categoría</label>
+            <select id="campo-categoria">
+              <option value="">-- Elige --</option>
+              <option value="portatil">Portátil</option>
+              <option value="sobremesa">Sobremesa</option>
+              <option value="monitor">Monitor</option>
+              <option value="periferico">Periférico</option>
+              <option value="red">Red</option>
+              <option value="impresora">Impresora</option>
+              <option value="cable">Cable</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="campo-cantidad">Cantidad</label>
+            <input type="number" id="campo-cantidad" min="1" value="1">
+          </div>
+        </div>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="campo-ubicacion">Ubicación</label>
+            <input type="text" id="campo-ubicacion" placeholder="Ej: Almacén">
+          </div>
+          <div class="campo">
+            <label for="campo-estado">Estado</label>
+            <select id="campo-estado">
+              <option value="sin-registrar">Sin registrar</option>
+              <option value="operativo">Operativo</option>
+              <option value="en-reparacion">En reparación</option>
+              <option value="averiado">Averiado</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="campo-fecha">Fecha de compra</label>
+            <input type="date" id="campo-fecha">
+          </div>
+        </div>
+
+        <div class="campo-botones">
+          <button type="submit" id="boton-guardar" class="boton boton-primario">Guardar</button>
+          <button type="button" id="boton-cancelar" class="boton boton-gris">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Listado con buscador y filtros -->
+    <section class="seccion">
+      <h2>Listado de equipos</h2>
+
+      <div class="controles">
+        <input type="text" id="buscador" aria-label="Buscar equipos" placeholder="Buscar por referencia, nombre o ubicación...">
+        <select id="filtro-categoria" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+          <option value="portatil">Portátil</option>
+          <option value="sobremesa">Sobremesa</option>
+          <option value="monitor">Monitor</option>
+          <option value="periferico">Periférico</option>
+          <option value="red">Red</option>
+          <option value="impresora">Impresora</option>
+          <option value="cable">Cable</option>
+          <option value="otro">Otro</option>
+        </select>
+        <select id="filtro-estado" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="sin-registrar">Sin registrar</option>
+              <option value="operativo">Operativo</option>
+          <option value="en-reparacion">En reparación</option>
+          <option value="averiado">Averiado</option>
+          <option value="baja">Baja</option>
+        </select>
+      </div>
+
+      <div class="tabla-desplazable">
+      <table id="tabla-equipos">
+        <thead>
+          <tr>
+            <th>Referencia</th>
+            <th>Nombre</th>
+            <th class="columna-ocultable">Categoría</th>
+            <th>Cantidad</th>
+            <th>Ubicación</th>
+            <th>Estado</th>
+            <th class="columna-ocultable">Compra</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+      </div>
+      <p id="mensaje-vacio" class="mensaje-vacio oculto">No hay equipos que coincidan con la búsqueda.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>MiInventario &copy; 2026 - Proyecto de Fin de Ciclo DAW</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
